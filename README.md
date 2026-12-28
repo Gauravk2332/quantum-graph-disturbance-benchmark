@@ -4,6 +4,10 @@
 
 A small synthetic benchmark inspired by the Q-FOREST doctoral research topic at IRIT Toulouse. This is a CPU-simulated, fixed-feature study, not a forest monitoring system or a claim of quantum advantage.
 
+## Interactive results demo
+
+[Open the interactive project demo](https://gauravk2332.github.io/quantum-graph-disturbance-benchmark/). Explore eight matched held-out pairs, edge conditions, circuit histograms and both performance metrics. The static demo reads verified stored outputs; it does not run or train new models. To use it offline, open `docs/index.html`. Regenerate with `python docs/extract_demo.py`.
+
 ## Start here
 
 Imagine eight forest cells arranged in a 2×4 grid. At one historical observation two cells have a zero cover proxy; in one scene the cells touch, in its matched counterpart they do not. The latest observations are identical. The question is whether a quantum feature map can recover adjacency information from noisy history — and whether simple classical graph methods do it better.
