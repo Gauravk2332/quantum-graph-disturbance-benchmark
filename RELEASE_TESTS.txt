@@ -1,0 +1,32 @@
+test_bayes_clean (test_benchmark.Checks.test_bayes_clean) ... ok
+test_degree_matched_strata (test_benchmark.Checks.test_degree_matched_strata) ... ok
+test_dense_independent (test_benchmark.Checks.test_dense_independent) ... ok
+test_determinism (test_benchmark.Checks.test_determinism) ... ok
+test_final_identical (test_benchmark.Checks.test_final_identical) ... ok
+test_gnn_gradient_learns (test_benchmark.Checks.test_gnn_gradient_learns) ... ok
+test_gnn_permutation (test_benchmark.Checks.test_gnn_permutation) ... ok
+test_join_clean (test_benchmark.Checks.test_join_clean) ... ok
+test_kernel (test_benchmark.Checks.test_kernel) ... ok
+test_no_graph_clean_pairs_identical (test_benchmark.Checks.test_no_graph_clean_pairs_identical) ... ok
+test_nontrivial_edges (test_benchmark.Checks.test_nontrivial_edges) ... ok
+test_pair_invariants (test_benchmark.Checks.test_pair_invariants) ... ok
+test_relabeling (test_benchmark.Checks.test_relabeling) ... ok
+test_rewire_exchangeability (test_benchmark.Checks.test_rewire_exchangeability) ... ok
+test_seed_disjoint (test_benchmark.Checks.test_seed_disjoint) ... ok
+test_zero_gamma (test_benchmark.Checks.test_zero_gamma) ... ok
+test_bayes_brute_force (audit.test_audit.Audit.test_bayes_brute_force) ... ok
+test_gate_by_gate_circuit (audit.test_audit.Audit.test_gate_by_gate_circuit)
+H, Rz, CNOT-Rz-CNOT and Rx gates applied one at a time, no shared code. ... ok
+test_gnn_backprop_finite_difference (audit.test_audit.Audit.test_gnn_backprop_finite_difference)
+Gradients recovered from fit() (one full batch, first Adam moment) against central differences. ... ok
+test_joint_rewiring_law (audit.test_audit.Audit.test_joint_rewiring_law)
+The whole rewired graph with the two lost cells marked has the same law in both classes. ... ok
+test_reported_scores_match_raw (audit.test_audit.Audit.test_reported_scores_match_raw) ... ok
+test_fresh_scores_reproduce_metrics (test_release.ReleaseChecks.test_fresh_scores_reproduce_metrics) ... ok
+test_frozen_protocol_comparison_limit (test_release.ReleaseChecks.test_frozen_protocol_comparison_limit) ... ok
+test_scope_and_rewiring_invariants (test_release.ReleaseChecks.test_scope_and_rewiring_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 12.958s
+
+OK

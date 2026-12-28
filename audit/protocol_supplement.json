@@ -1,0 +1,65 @@
+{
+ "purpose": "Audit supplement. v1 code, models, seeds and outputs are unchanged. Adds a fairly tuned heat baseline, a classical closed-form baseline and matched finite-shot runs, all scored once on a fresh test seed.",
+ "why": "v1 gave the heat baseline only an RBF kernel (4 settings) while the quantum map had 16. Audit data (seeds 990xxx) showed that this, not the statistic, caused its low score.",
+ "train_seeds": "same as protocol.json",
+ "validation_seeds": "same as protocol.json",
+ "fresh_test_seed": 463201,
+ "test_pairs": 1000,
+ "noise": 0.2,
+ "heat_fair_grid": {
+  "features": [
+   "heat",
+   "heat+history"
+  ],
+  "kernel": [
+   "rbf",
+   "linear"
+  ],
+  "C": [
+   0.1,
+   10,
+   1000,
+   100000
+  ]
+ },
+ "edge_sums": {
+  "features": "per date: sums over nodes of l, l*deg, l^2, l^2*deg and over edges of l_i*l_j, l_i*l_j^2 (both directions), l_i^2*l_j^2, with l = 1 - observed cover",
+  "kernel": "linear",
+  "C": [
+   0.1,
+   10,
+   1000,
+   100000
+  ]
+ },
+ "shots_per_date": [
+  1024,
+  8192,
+  65536
+ ],
+ "shot_C": [
+  0.1,
+  10,
+  1000
+ ],
+ "shot_circuit_grid": "same four settings as protocol.json; shots drawn for training, validation and test",
+ "shot_seed": 465000,
+ "bootstrap": {
+  "replicates": 5000,
+  "seed": 464200,
+  "types": [
+   "pairs only",
+   "pairs and training seeds"
+  ]
+ },
+ "selection": "validation pair ranking, then validation balanced accuracy, first tie; as in v1",
+ "primary": "edge minus rewired pair ranking (replication)",
+ "secondary": [
+  "edge minus heat_fair",
+  "edge minus edge_sums",
+  "gnn minus edge"
+ ],
+ "rule": "run once; report whatever comes out",
+ "svm_max_iter": 1000000,
+ "amendment": "A first launch (test seed 463200, no iteration cap) was stopped after 9 min 20 s because heat-kernel linear SVM fits at large C did not converge. No score was written or seen. Changed before the relock: iteration cap for the supplementary SVMs, and a new unused test seed. A capped fit may leave the heat baseline short of its best score."
+}

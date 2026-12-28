@@ -1,0 +1,21 @@
+test_bayes_clean (test_benchmark.Checks.test_bayes_clean) ... ok
+test_degree_matched_strata (test_benchmark.Checks.test_degree_matched_strata) ... ok
+test_dense_independent (test_benchmark.Checks.test_dense_independent) ... ok
+test_determinism (test_benchmark.Checks.test_determinism) ... ok
+test_final_identical (test_benchmark.Checks.test_final_identical) ... ok
+test_gnn_gradient_learns (test_benchmark.Checks.test_gnn_gradient_learns) ... ok
+test_gnn_permutation (test_benchmark.Checks.test_gnn_permutation) ... ok
+test_join_clean (test_benchmark.Checks.test_join_clean) ... ok
+test_kernel (test_benchmark.Checks.test_kernel) ... ok
+test_no_graph_clean_pairs_identical (test_benchmark.Checks.test_no_graph_clean_pairs_identical) ... ok
+test_nontrivial_edges (test_benchmark.Checks.test_nontrivial_edges) ... ok
+test_pair_invariants (test_benchmark.Checks.test_pair_invariants) ... ok
+test_relabeling (test_benchmark.Checks.test_relabeling) ... ok
+test_rewire_exchangeability (test_benchmark.Checks.test_rewire_exchangeability) ... ok
+test_seed_disjoint (test_benchmark.Checks.test_seed_disjoint) ... ok
+test_zero_gamma (test_benchmark.Checks.test_zero_gamma) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.743s
+
+OK

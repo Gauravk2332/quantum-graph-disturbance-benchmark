@@ -1,0 +1,11 @@
+fit seed 461101
+fit seed 461102
+fit seed 461103
+fit seed 461104
+fit seed 461105
+evaluated noise 0
+evaluated noise 0.1
+evaluated noise 0.2
+evaluated noise 0.3
+evaluated noise 0.4
+{'edge_minus_rewired_primary': 0.4686, 'pair_bootstrap_95_CI': [0.453595, 0.4838050000000001], 'elapsed_seconds': 49.93736410140991, 'test_pairs': 1000, 'note': 'CI conditional on five trained models; shared test pairs bootstrapped jointly, not 5000 independent observations.'}

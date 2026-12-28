@@ -1,0 +1,232 @@
+{
+ "461101": {
+  "heat_fair": {
+   "validation_rank": 0.94,
+   "validation_balanced": 0.78,
+   "choice": [
+    "heat",
+    "linear",
+    10
+   ]
+  },
+  "edge_sums": {
+   "validation_rank": 1.0,
+   "validation_balanced": 0.975,
+   "choice": 0.1
+  },
+  "edge_1024_shots": {
+   "validation_rank": 0.8,
+   "validation_balanced": 0.74,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_8192_shots": {
+   "validation_rank": 0.91,
+   "validation_balanced": 0.75,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_65536_shots": {
+   "validation_rank": 0.89,
+   "validation_balanced": 0.8,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  }
+ },
+ "461102": {
+  "heat_fair": {
+   "validation_rank": 0.97,
+   "validation_balanced": 0.8500000000000001,
+   "choice": [
+    "heat",
+    "linear",
+    10
+   ]
+  },
+  "edge_sums": {
+   "validation_rank": 1.0,
+   "validation_balanced": 0.97,
+   "choice": 0.1
+  },
+  "edge_1024_shots": {
+   "validation_rank": 0.76,
+   "validation_balanced": 0.7050000000000001,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_8192_shots": {
+   "validation_rank": 0.81,
+   "validation_balanced": 0.78,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_65536_shots": {
+   "validation_rank": 0.87,
+   "validation_balanced": 0.7949999999999999,
+   "choice": [
+    0.35,
+    0.25,
+    0.35,
+    1000
+   ]
+  }
+ },
+ "461103": {
+  "heat_fair": {
+   "validation_rank": 0.94,
+   "validation_balanced": 0.77,
+   "choice": [
+    "heat+history",
+    "linear",
+    1000
+   ]
+  },
+  "edge_sums": {
+   "validation_rank": 0.99,
+   "validation_balanced": 0.975,
+   "choice": 0.1
+  },
+  "edge_1024_shots": {
+   "validation_rank": 0.78,
+   "validation_balanced": 0.78,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_8192_shots": {
+   "validation_rank": 0.91,
+   "validation_balanced": 0.8200000000000001,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_65536_shots": {
+   "validation_rank": 0.92,
+   "validation_balanced": 0.8400000000000001,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  }
+ },
+ "461104": {
+  "heat_fair": {
+   "validation_rank": 0.94,
+   "validation_balanced": 0.8300000000000001,
+   "choice": [
+    "heat",
+    "linear",
+    10
+   ]
+  },
+  "edge_sums": {
+   "validation_rank": 1.0,
+   "validation_balanced": 0.97,
+   "choice": 10
+  },
+  "edge_1024_shots": {
+   "validation_rank": 0.79,
+   "validation_balanced": 0.725,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_8192_shots": {
+   "validation_rank": 0.9,
+   "validation_balanced": 0.81,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_65536_shots": {
+   "validation_rank": 0.92,
+   "validation_balanced": 0.8500000000000001,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  }
+ },
+ "461105": {
+  "heat_fair": {
+   "validation_rank": 0.95,
+   "validation_balanced": 0.81,
+   "choice": [
+    "heat+history",
+    "linear",
+    1000
+   ]
+  },
+  "edge_sums": {
+   "validation_rank": 1.0,
+   "validation_balanced": 0.985,
+   "choice": 1000
+  },
+  "edge_1024_shots": {
+   "validation_rank": 0.8,
+   "validation_balanced": 0.78,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_8192_shots": {
+   "validation_rank": 0.95,
+   "validation_balanced": 0.8,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  },
+  "edge_65536_shots": {
+   "validation_rank": 0.95,
+   "validation_balanced": 0.8500000000000001,
+   "choice": [
+    0.7,
+    0.25,
+    0.6,
+    1000
+   ]
+  }
+ }
+}

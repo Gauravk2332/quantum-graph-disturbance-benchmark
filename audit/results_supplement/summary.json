@@ -1,0 +1,171 @@
+{
+ "mean": {
+  "edge": {
+   "pair_rank": 0.9578,
+   "balanced_accuracy": 0.8782,
+   "pair_rank_per_seed": [
+    0.971,
+    0.965,
+    0.967,
+    0.965,
+    0.921
+   ]
+  },
+  "rewired": {
+   "pair_rank": 0.4944,
+   "balanced_accuracy": 0.5046,
+   "pair_rank_per_seed": [
+    0.505,
+    0.518,
+    0.487,
+    0.487,
+    0.475
+   ]
+  },
+  "noedge": {
+   "pair_rank": 0.5062,
+   "balanced_accuracy": 0.501,
+   "pair_rank_per_seed": [
+    0.49,
+    0.536,
+    0.505,
+    0.523,
+    0.477
+   ]
+  },
+  "heat_v1": {
+   "pair_rank": 0.7198,
+   "balanced_accuracy": 0.6405,
+   "pair_rank_per_seed": [
+    0.72,
+    0.745,
+    0.718,
+    0.741,
+    0.675
+   ]
+  },
+  "gnn": {
+   "pair_rank": 0.9998,
+   "balanced_accuracy": 0.9822,
+   "pair_rank_per_seed": [
+    1.0,
+    1.0,
+    0.999,
+    1.0,
+    1.0
+   ]
+  },
+  "join_count": {
+   "pair_rank": 0.918,
+   "balanced_accuracy": 0.8435,
+   "pair_rank_per_seed": [
+    0.918,
+    0.918,
+    0.918,
+    0.918,
+    0.918
+   ]
+  },
+  "heat_fair": {
+   "pair_rank": 0.9316,
+   "balanced_accuracy": 0.7703,
+   "pair_rank_per_seed": [
+    0.943,
+    0.917,
+    0.924,
+    0.939,
+    0.935
+   ]
+  },
+  "edge_sums": {
+   "pair_rank": 0.9976,
+   "balanced_accuracy": 0.9685,
+   "pair_rank_per_seed": [
+    0.998,
+    0.998,
+    0.997,
+    0.997,
+    0.998
+   ]
+  },
+  "edge_1024_shots": {
+   "pair_rank": 0.792,
+   "balanced_accuracy": 0.7165,
+   "pair_rank_per_seed": [
+    0.811,
+    0.793,
+    0.806,
+    0.782,
+    0.768
+   ]
+  },
+  "edge_8192_shots": {
+   "pair_rank": 0.866,
+   "balanced_accuracy": 0.7824,
+   "pair_rank_per_seed": [
+    0.87,
+    0.871,
+    0.866,
+    0.866,
+    0.857
+   ]
+  },
+  "edge_65536_shots": {
+   "pair_rank": 0.8844,
+   "balanced_accuracy": 0.8006,
+   "pair_rank_per_seed": [
+    0.889,
+    0.886,
+    0.883,
+    0.893,
+    0.871
+   ]
+  }
+ },
+ "contrast": {
+  "edge minus rewired": {
+   "difference": 0.4634,
+   "ci95_pairs": [
+    0.4476,
+    0.4788
+   ],
+   "ci95_pairs_and_seeds": [
+    0.4378,
+    0.4874
+   ]
+  },
+  "edge minus heat_fair": {
+   "difference": 0.0262,
+   "ci95_pairs": [
+    0.0126,
+    0.0402
+   ],
+   "ci95_pairs_and_seeds": [
+    0.0016,
+    0.0498
+   ]
+  },
+  "edge minus edge_sums": {
+   "difference": -0.0398,
+   "ci95_pairs": [
+    -0.0498,
+    -0.0304
+   ],
+   "ci95_pairs_and_seeds": [
+    -0.0618,
+    -0.0228
+   ]
+  },
+  "gnn minus edge": {
+   "difference": 0.042,
+   "ci95_pairs": [
+    0.033,
+    0.0516
+   ],
+   "ci95_pairs_and_seeds": [
+    0.0252,
+    0.0638
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "objective":"On paired synthetic temporal forest graphs, measure edge vs rewired quantum feature map pair-ranking accuracy; no claim of quantum advantage or old-growth detection.",
+ "train_seeds":[461101,461102,461103,461104,461105],
+ "validation_seeds":[462101,462102,462103,462104,462105],
+ "test_seed":463100,
+ "pilot_seed":460100,
+ "train_pairs":200,"validation_pairs":100,"test_pairs":1000,
+ "primary_noise":0.2,"noise_levels":[0,0.1,0.2,0.3,0.4],
+ "quantum_grid":[[0.35,0.25,0.35],[0.35,0.55,0.6],[0.7,0.25,0.6],[0.7,0.55,0.35]],
+ "svm_C":[0.1,10,1000,100000],
+ "gnn_grid":[[12,0.01],[20,0.005]],
+ "gnn_epochs":80,"bootstrap_replicates":3000,"bootstrap_seed":464100,
+ "selection":"validation pair-ranking, then validation balanced accuracy; fixed deterministic first tie",
+ "stress_test":"frozen models trained at sigma=.2, same latent test pairs and scaled independent Gaussian draws at other noise; no tuning on test"
+}
