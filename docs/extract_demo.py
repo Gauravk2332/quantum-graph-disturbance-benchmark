@@ -25,6 +25,9 @@ for k in range(8):
         maps[name]={'edges':[list(map(int,v)) for v in np.argwhere(np.triu(mat,1))],'hist':(4*f*f).round(9).tolist()}
     pairs.append({'index':k,'disturbance_date':int(data[4][k][0]),'observed':x[i:i+2][:,:,p].round(4).tolist(),'latent':latent[i:i+2][:,:,p].astype(int).tolist(),'maps':maps})
 out={'results':summary,'pairs':pairs,'settings':b.CFG['quantum_grid'][0],'test_seed':protocol['fresh_test_seed'],'noise':protocol['noise'],'test_pairs':protocol['test_pairs'],'fits':len(b.CFG['train_seeds'])}
-Path(__file__).with_name('demo-data.json').write_text(json.dumps(out,separators=(',',':')))
-
-Path(__file__).with_name("index.html").write_text(Path(__file__).with_name("index.template.html").read_text().replace("__DATA__", Path(__file__).with_name("demo-data.json").read_text()))
+# UTF-8 and LF are explicit so that the output is the same on Windows, macOS and Linux.
+docs=Path(__file__).resolve().parent
+payload=json.dumps(out,separators=(',',':'))
+(docs/'demo-data.json').write_text(payload,encoding='utf-8',newline='\n')
+template=(docs/'index.template.html').read_text(encoding='utf-8')
+(docs/'index.html').write_text(template.replace('__DATA__',payload),encoding='utf-8',newline='\n')

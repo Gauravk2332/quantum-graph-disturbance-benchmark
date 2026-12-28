@@ -43,7 +43,7 @@ Run the same feature map with true edges, degree-preserving permuted edges, and 
 | Quantum map, rewired edges | 49.44% | 50.46% |
 | Quantum map, no edges | 50.62% | 50.10% |
 
-Pair ranking asks which of the two matched scenes gets the higher score. Balanced accuracy asks whether individual scenes can be classified correctly; these are different tasks. Results average five separate fits evaluated on the same 1,000 previously held-out pairs. The true-minus-rewired ranking gap is 46.34 percentage points, with a paired-and-training-seed bootstrap interval of 43.78–48.74 points.
+Pair ranking asks which of the two matched scenes gets the higher score. Balanced accuracy asks whether individual scenes can be classified correctly; these are different tasks. The edge-sums baseline was designed during the audit, on separate audit data. Results average five separate fits evaluated on the same 1,000 previously held-out pairs. The true-minus-rewired ranking gap is 46.34 percentage points, with a paired-and-training-seed bootstrap interval of 43.78–48.74 points.
 
 Finite-shot sampling weakens the measured end-to-end pipeline: 79.20% ranking with 1,024 shots per date and 88.44% at 65,536. The exact and sampled SVM regularization grids differ, so this is not a controlled estimate of shot noise alone.
 

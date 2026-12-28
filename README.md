@@ -1,12 +1,25 @@
 # Do quantum graph features capture spatial disturbance patterns?
 
-**Version 1.2, 28 December 2026.** Documentation and release verification update. The frozen v1.0 benchmark and v1.1 supplementary experiment remain unchanged. Start with the [walkthrough](WALKTHROUGH.md), then the [verified audit](audit/AUDIT.md).
-
 A small synthetic benchmark inspired by the Q-FOREST doctoral research topic at IRIT Toulouse. This is a CPU-simulated, fixed-feature study, not a forest monitoring system or a claim of quantum advantage.
+
+**[Open the live interactive demo](https://gauravk2332.github.io/quantum-graph-disturbance-benchmark/)** · [Short walkthrough](WALKTHROUGH.md) · [Audit](audit/AUDIT.md) · [Reproduce](#reproduce)
+
+| Method (1,000 fresh held-out pairs, mean of five fits) | Pair ranking | Balanced accuracy |
+|---|---:|---:|
+| Trained GNN (classical) | 99.98% | 98.22% |
+| Edge sums + linear SVM (classical) | 99.76% | 96.85% |
+| **Quantum map, true edges** | **95.78%** | **87.82%** |
+| Heat diffusion, tuned (classical) | 93.16% | 77.03% |
+| Quantum map, no edges | 50.62% | 50.10% |
+| **Quantum map, rewired edges** | **49.44%** | **50.46%** |
+
+In this synthetic test the circuit picks up which cells are neighbours: scrambling the edges drops it to chance (gap 46.34 points, 95% interval 43.78 to 48.74 over test pairs and training seeds). Simple classical graph methods do better. The edge-sums baseline was designed during the audit, on separate audit data, and was not part of the original protocol.
+
+Version 1.2.1, 28 December 2026: demo, documentation and test update. The frozen v1.0 benchmark and v1.1 supplementary experiment are unchanged.
 
 ## Interactive results demo
 
-[Open the interactive project demo](https://gauravk2332.github.io/quantum-graph-disturbance-benchmark/). Explore eight matched held-out pairs, edge conditions, circuit histograms and both performance metrics. The static demo reads verified stored outputs; it does not run or train new models. To use it offline, open `docs/index.html`. Regenerate with `python docs/extract_demo.py`.
+The [demo](https://gauravk2332.github.io/quantum-graph-disturbance-benchmark/) shows eight matched held-out pairs, three edge conditions, the circuit output for each date and both performance metrics. The example pairs illustrate the method; the performance numbers are read from the stored benchmark output. Nothing is trained in the page. To use it offline, open `docs/index.html`. Regenerate with `python docs/extract_demo.py`.
 
 ## Start here
 
@@ -26,26 +39,37 @@ The label is **contiguous vs scattered disturbance**, not old growth, forest age
 
 ## Baselines
 
-Join count sums products of observed losses across neighbors (max over historical dates). The heat-kernel features summarize loss covariance at graph diffusion scales and are combined with sorted history. A compact two-layer GNN learns shared node and neighborhood transformations, mean-pools over nodes (the frozen code docstring incorrectly says sum-pool) and uses an ordered temporal linear head. The classical RBF SVMs (heat, sorted history, final snapshot) and the quantum-feature linear SVM tune C on validation only. **The tuning was not equal:** the quantum map had 16 settings and the heat baseline 4, all with an RBF kernel that suits it badly. With 16 settings on a fresh test set the heat baseline rises from 72% to 93% (see the audit), so the v1 heat figure must not be used as evidence for the quantum map. The best C for the quantum map was usually the largest value offered, so its own score may be slightly understated. The exact marginal Bayes classifier integrates over every allowed loss pair, disturbance date and degree stratum with known Gaussian likelihood; it has privileged knowledge of the synthetic generator, and is optimal for individual-sample classification under that model, not necessarily the optimal joint pair-ranking decision. Its accuracy is a diagnostic ceiling for marginal classification, not an apples-to-apples learned baseline.
+Join count sums products of observed losses across neighbors (max over historical dates). The heat-kernel features summarize loss covariance at graph diffusion scales and are combined with sorted history. A compact two-layer GNN learns shared node and neighborhood transformations, mean-pools over nodes (the frozen code docstring incorrectly says sum-pool) and uses an ordered temporal linear head. The classical RBF SVMs (heat, sorted history, final snapshot) and the quantum-feature linear SVM tune C on validation only. **The tuning was not equal:** the quantum map had 16 settings and the heat baseline 4, all with an RBF kernel that suits it badly. With 16 settings on a fresh test set the heat baseline rises from 72% to 93% (see the audit), so the v1 heat figure must not be used as evidence for the quantum map. The best C for the quantum map was the largest value offered in all five fits, so its own score may be slightly understated. The exact marginal Bayes classifier integrates over every allowed loss pair, disturbance date and degree stratum with known Gaussian likelihood; it has privileged knowledge of the synthetic generator, and is optimal for individual-sample classification under that model, not necessarily the optimal joint pair-ranking decision. Its accuracy is a diagnostic ceiling for marginal classification, not an apples-to-apples learned baseline.
 
 ## Reproduce
 
-Tested on Python 3, CPU, NumPy/SciPy/scikit-learn. Exact tested dependency versions are in requirements.txt.
+Tested with Python 3.13 on CPU. The exact dependency versions are in requirements.txt. Work in a separate clone, because `benchmark.py --run` overwrites files in results/.
 
 ```sh
+git clone https://github.com/Gauravk2332/quantum-graph-disturbance-benchmark
+cd quantum-graph-disturbance-benchmark
 python -m pip install -r requirements.txt
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmark.py --run
-python make_figures.py
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1   # Windows PowerShell: $env:OPENBLAS_NUM_THREADS=1; $env:OMP_NUM_THREADS=1
 
-# audit: extra tests, then the supplementary run (move audit/results_supplement away first; it will not overwrite)
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest audit.test_audit test_release -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python audit/supplement.py
+# 1. All tests (under a minute)
+python -m unittest -v test_benchmark audit.test_audit test_release test_demo
+
+# 2. Original benchmark (about a minute)
+python benchmark.py --run
+
+# 3. Supplementary run (a few minutes). It refuses to overwrite, so move the saved output away first.
+mv audit/results_supplement ../saved_supplement
+python audit/supplement.py
+
+# 4. Compare with the committed evidence
+git diff --stat --ignore-cr-at-eol -- results audit/results_supplement
 ```
 
-`benchmark.py --run` overwrites files in results/. Run it in a copy if you want to compare with the saved outputs.
+In step 4, expect a difference only in results/summary.json (the elapsed time), and comparison.png listed as deleted until you run `python audit/make_figure.py`. Raw scores, metrics and model choices were byte-identical on every machine tried so far. A different processor or numerical library could change the last digits.
 
-protocol.json records all seeds, model grids, sample counts and the primary comparison. Each training seed generates 200 training and 100 validation pairs; one held-out set of 1,000 fresh pairs (2,000 samples) is reused across five independent training seeds. For the frozen v1 run, training and validation occur before test generation. The supplement generates the fresh test set after the v1 fits and selects all subsequent models using validation scores only. The primary outcome is pair-ranking accuracy (score for contiguous > scattered, half credit for ties within 1e-9); balanced accuracy is a secondary metric. Bootstrap resamples the 1,000 pair indices jointly across the five fits; interval is conditional on those fits. The robustness curve uses the same latent test pairs and scaled common Gaussian draws at five noise levels, with models frozen after validation at sigma=.2. Thus noise levels are correlated and not independent replications. The v1 results use exact probabilities. The audit adds finite shots: pair ranking falls from 96% to 79% at 1,024 shots per date and 88% at 65,536. The v1 interval covers test pairs only; the supplementary analysis also resamples training seeds. Finite-shot models use a different SVM regularization grid (maximum C=1,000 vs 100,000 for exact features), so the reported change is for the complete tuned pipelines, not an isolated causal shot-noise effect.
+To check the files themselves, run `sha256sum -c MANIFEST.sha256` from the root and `sha256sum -c pre_run_supplement.sha256` from audit/. `python make_figures.py` redraws the figures and `python docs/extract_demo.py` rebuilds the demo.
+
+protocol.json records all seeds, model grids, sample counts and the primary comparison. Each training seed generates 200 training and 100 validation pairs; one held-out set of 1,000 fresh pairs (2,000 samples) is reused across five independent training seeds. For the frozen v1 run, training and validation occur before test generation. The supplement generates the fresh test set after the v1 fits and selects all subsequent models using validation scores only. The primary outcome is pair-ranking accuracy (score for contiguous > scattered, half credit for ties within 1e-9); balanced accuracy is a secondary metric. Bootstrap resamples the 1,000 pair indices jointly across the five fits; interval is conditional on those fits. The robustness curve uses the same latent test pairs and scaled common Gaussian draws at five noise levels, with models frozen after validation at sigma=.2. Thus noise levels are correlated and not independent replications. The v1 results use exact probabilities. The audit adds finite shots: pair ranking falls from 96% to 79% at 1,024 shots per date and 88% at 65,536. The v1 interval covers test pairs only; the supplementary analysis also resamples training seeds. Finite-shot models use a different SVM regularization grid (maximum C=1,000 vs 100,000 for exact features) and always chose its maximum, so the reported change is for the complete tuned pipelines, not an isolated causal shot-noise effect.
 
 ## Resource scope
 
@@ -55,7 +79,7 @@ Eight qubits, ten ZZ interactions per snapshot in the true and rewired graphs, f
 
 This is an AI-assisted numerical research portfolio exercise scoped for the advertised topic. Implementation and computational verification were performed with AI assistance, including an independent AI review and a separate full computational rerun. Personal verification by the portfolio owner is still pending; this is not evidence of independently performed research by the owner. Do not generalize from synthetic Gaussian noise to real remote sensing, dynamical graph topology, forest maturity, quantum hardware, fault tolerance, or wider graph datasets. No novelty or advantage claim is intended.
 
-Background: Q-FOREST vacancy (https://quantip.org/wp-content/uploads/2026/10/Q_FOREST_PhD_subject.pdf); Henry et al., quantum evolution kernel (https://arxiv.org/abs/2107.03247); Albrecht et al., graph size control (https://arxiv.org/abs/2211.16337); Djellabi et al., node-attributed graph kernels (https://arxiv.org/abs/2509.09421). The fixed feature map and synthetic test are inspired by these ideas, not exact reproductions of their benchmarks.
+Background: Q-FOREST vacancy (https://quantip.org/wp-content/uploads/2026/10/Q_FOREST_PhD_subject.pdf); Henry et al., Quantum evolution kernel (https://arxiv.org/abs/2107.03247); Albrecht et al., Quantum feature maps for graph machine learning on a neutral atom quantum processor, which includes a graph-size control (https://arxiv.org/abs/2211.16337); Djellabi et al., Attributed-graphs kernel implementation using local detuning of neutral-atoms Rydberg Hamiltonian (https://arxiv.org/abs/2509.09421). The fixed feature map and synthetic test are inspired by these ideas, not exact reproductions of their benchmarks.
 
 ## Results — frozen initial run and fresh audit
 

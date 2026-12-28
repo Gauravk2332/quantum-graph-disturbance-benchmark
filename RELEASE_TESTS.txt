@@ -25,8 +25,13 @@ test_reported_scores_match_raw (audit.test_audit.Audit.test_reported_scores_matc
 test_fresh_scores_reproduce_metrics (test_release.ReleaseChecks.test_fresh_scores_reproduce_metrics) ... ok
 test_frozen_protocol_comparison_limit (test_release.ReleaseChecks.test_frozen_protocol_comparison_limit) ... ok
 test_scope_and_rewiring_invariants (test_release.ReleaseChecks.test_scope_and_rewiring_invariants) ... ok
+test_distributions_are_exact_circuit_output (test_demo.Demo.test_distributions_are_exact_circuit_output) ... ok
+test_page_is_built_from_template_and_data (test_demo.Demo.test_page_is_built_from_template_and_data) ... ok
+test_pair_invariants (test_demo.Demo.test_pair_invariants) ... ok
+test_pairs_match_the_frozen_generator (test_demo.Demo.test_pairs_match_the_frozen_generator) ... ok
+test_results_and_fixed_text_match_saved_summary (test_demo.Demo.test_results_and_fixed_text_match_saved_summary) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 12.958s
+Ran 29 tests in 7.344s
 
 OK
