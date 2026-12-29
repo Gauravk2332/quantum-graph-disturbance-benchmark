@@ -1,6 +1,6 @@
 # Independent audit of version 1.0
 
-26 December 2026, independent AI review. Verdict: **GO WITH FIXES**. The locked v1 result is correct and reproduces exactly. One secondary baseline was unfairly weak, and two limits were missing from the README. Both are fixed here without touching the v1 code or outputs. The portfolio owner's personal verification is separate and still pending.
+26 December 2026, independent AI review. Verdict: **GO WITH FIXES**. The locked v1 result is correct and reproduces exactly. One secondary baseline was unfairly weak, and two limits were missing from the README. Both are fixed here without touching the v1 code or outputs.
 
 ## Integrity and reproduction
 
